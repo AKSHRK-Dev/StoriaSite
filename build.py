@@ -439,7 +439,7 @@ def cluster_map(lang):
         for r in range(4, 7):
             owner[(c, r)] = "g"
     owner[(13, 5)] = owner[(8, 5)] = "g"
-    cells = "".join(f'<rect class="cell {owner.get((c, r), "n")}" x="{x0 + c * w}" y="{y0 + r * h}" width="{w - 4}" height="{h - 4}" rx="5"/>'
+    cells = "".join(f'<rect class="cell {owner.get((c, r), "n")}" style="--d:{c * 35 + r * 12}ms" x="{x0 + c * w}" y="{y0 + r * h}" width="{w - 4}" height="{h - 4}" rx="5"/>'
                     for c in range(cols) for r in range(rows))
     cx = lambda c: x0 + c * w + (w - 4) / 2
     cy = lambda r: y0 + r * h + (h - 4) / 2

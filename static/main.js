@@ -215,6 +215,28 @@
     onScroll();
   }
 
+  // ---- lift sections in as they scroll into view (only things below the fold, so nothing on screen flickers) ----
+  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const targets = [...document.querySelectorAll(".head, .points > li, .stats > li, .card, .program, .steps > li, .role, .layer, .setup, .fine")]
+      .filter((el) => el.getBoundingClientRect().top > innerHeight);
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        const el = en.target;
+        el.classList.add("in");
+        io.unobserve(el);
+        // once it has settled, drop the classes so hover effects use their own quick timing
+        setTimeout(() => { el.classList.remove("reveal", "in"); el.style.transitionDelay = ""; }, 1100);
+      });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    targets.forEach((el) => {
+      const i = [...el.parentElement.children].indexOf(el);
+      el.style.transitionDelay = Math.min(i, 5) * 70 + "ms";
+      el.classList.add("reveal");
+      io.observe(el);
+    });
+  }
+
   // ---- relative dates ("2 days ago") ----
   if ("RelativeTimeFormat" in Intl) {
     const rtf = new Intl.RelativeTimeFormat(lang === "ja-jp" ? "ja" : "en", { numeric: "auto" });

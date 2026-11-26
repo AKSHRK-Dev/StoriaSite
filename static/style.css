@@ -595,3 +595,27 @@ table.plain tr:last-child th, table.plain tr:last-child td { border-bottom: 0; }
 .notfound h1 { font-size: 30px; }
 .notfound p { color: var(--ink-2); }
 .notfound .actions { justify-content: center; }
+
+/* ---------- motion: small, and none when the visitor asks for reduced motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* hero: the text settles in once, on load (pure CSS, so it also runs without JavaScript) */
+  .hero .container > :not(.hero-map) { animation: rise .7s cubic-bezier(.2, .7, .2, 1) both; }
+  .hero h1 { animation-delay: .05s !important; }
+  .hero .sub { animation-delay: .12s !important; }
+  .hero .actions { animation-delay: .18s !important; }
+  .hero .meta { animation-delay: .24s !important; }
+  /* the world map: cells appear left to right */
+  .cmap .cell { transform-box: fill-box; transform-origin: center; animation: cell-in .5s ease-out both; animation-delay: calc(.25s + var(--d, 0ms)); }
+  .cmap .p:not(.mover), .cmap .lbl, .cmap .mv { animation: fade .5s ease-out .9s both; }
+  /* hover */
+  .card, .program, .steps li, .role, .setup { transition: transform .2s ease, border-color .2s ease; }
+  .card:hover, .program:hover, .steps li:hover, .role:hover, .setup:hover { transform: translateY(-3px); border-color: var(--line-strong); }
+  .layer { transition: transform .2s ease, border-color .2s ease; }
+  .layer:hover { transform: translateY(-3px); }
+  /* below the fold: lifted in as it scrolls into view (main.js adds .reveal only to things not yet on screen) */
+  .reveal, .reveal:hover { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.2, .7, .2, 1); }
+  .reveal.in { opacity: 1; transform: none; }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+@keyframes cell-in { from { opacity: 0; transform: scale(.6); } }
+@keyframes fade { from { opacity: 0; } }
