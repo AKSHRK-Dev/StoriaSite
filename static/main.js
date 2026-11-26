@@ -215,39 +215,6 @@
     onScroll();
   }
 
-  // ---- hero terminal: type commands, then print output lines ----
-  const term = document.getElementById("term");
-  if (term && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const lines = [...term.querySelectorAll(".ln")];
-    const markup = lines.map((l) => l.innerHTML);
-    lines.forEach((l) => (l.hidden = true));
-    const cursor = document.createElement("span");
-    cursor.className = "cursor";
-    let n = 0;
-    const next = () => {
-      if (n >= lines.length) return;
-      const el = lines[n], html = markup[n];
-      n++;
-      el.hidden = false;
-      if (el.dataset.k !== "cmd") {
-        el.innerHTML = html;
-        el.appendChild(cursor);
-        setTimeout(next, 250 + Math.random() * 250);
-        return;
-      }
-      const text = new DOMParser().parseFromString(html, "text/html").body.textContent;
-      let i = 0;
-      const type = () => {
-        el.textContent = text.slice(0, ++i);
-        el.appendChild(cursor);
-        if (i < text.length) setTimeout(type, 30 + Math.random() * 40);
-        else setTimeout(() => { el.innerHTML = html; el.appendChild(cursor); setTimeout(next, 350); }, 200);
-      };
-      type();
-    };
-    setTimeout(next, 400);
-  }
-
   // ---- relative dates ("2 days ago") ----
   if ("RelativeTimeFormat" in Intl) {
     const rtf = new Intl.RelativeTimeFormat(lang === "ja-jp" ? "ja" : "en", { numeric: "auto" });

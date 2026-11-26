@@ -35,7 +35,7 @@ REPO = "AKSHRK-Dev/Storia"
 PROXY_REPO = "AKSHRK-Dev/StoriaProxy"
 SITE_REPO = "AKSHRK-Dev/StoriaSite"
 GITHUB = f"https://github.com/{REPO}"
-MC_VERSION = "26.2"
+MC_VERSION = "26.3"
 LANGS = ["en-us", "ja-jp"]
 HTML_LANG = {"en-us": "en", "ja-jp": "ja"}
 LANG_NAME = {"en-us": "English", "ja-jp": "日本語"}
@@ -158,35 +158,39 @@ T = {
         "rn": "Release notes", "rn_k": "What changed", "rn_p": "New features, improvements and fixes in every Storia release, newest first.",
         "rn_versions": "Versions", "rn_latest": "Latest", "rn_files": "Downloads on GitHub", "rn_read": "Release notes",
         "hero": 'The finest server software. <span class="accent">Zero stutter.</span>',
-        "hero_sub": "Storia is a Minecraft server that runs one world on several machines at once. Players cross from server to server without a loading screen, and redstone never stops.",
+        "hero_sub": "Run one Minecraft world on several servers. Players cross between them without a loading screen.",
         "get": "Download {v}", "read": "Read the docs",
         "meta": [("layers", "Minecraft " + MC_VERSION), ("java", "Java 25"), ("code", "Open source")],
-        "why_k": "On a single server, too", "why_t": "Fast even on one machine",
-        "why_p": "Without a cluster, these still work on every Storia server. Each one keeps vanilla behavior: the same terrain for the same seed, the same physics, and redstone that never stops.",
+        "why_k": "Single server", "why_t": "Fast on one machine, too",
+        "why_p": "",
         "more": "How it works",
-        "t_ram": ("RAM world", "Worlds live in memory", "Worlds are copied into RAM at startup and synced back to disk in the background, so disk speed stops mattering."),
-        "t_pregen": ("Pregeneration", "Five times faster pregen", "/storia pregen puts every spare core to work and picks up where it left off after a restart."),
-        "t_budget": ("Tick guard", "A busy spawn, smooth for you", "When a farm or a crowd overloads an area, Storia thins out the crowd's thinking, not the players. People standing nearby are never limited."),
-        "t_pbud": ("Player budget", "Only the fast flier waits", "While an area is busy, players flying faster than 12 blocks/s get a shorter view until they slow down. People who stand, build or walk there are never limited."),
+        "t_ram": ("RAM world", "Worlds live in memory", "Disk speed stops mattering."),
+        "t_pregen": ("Pregeneration", "5× faster pregeneration", "Uses every spare core and resumes after a restart."),
+        "t_budget": ("Tick guard", "Busy spawns stay smooth", "Mob AI slows down. Players never do."),
+        "t_pbud": ("Player budget", "Only fast fliers wait", "While an area is busy, players faster than 12 blocks/s get a shorter view."),
         "pbud": [("Alice", "elytra · 38 b/s", "view 6", True), ("Bob", "building", "view 10", False), ("Carol", "walking", "view 10", False)],
         "pbud_note": "Region over its budget: only the fast mover is limited.",
-        "t_proxy": ("Storia Proxy", "50 placeholders built in", "A Velocity fork with a live tab list, MOTD and join messages for the whole network."),
-        "t_vanilla": ("Vanilla-exact", "Faster, never different", "Every change is checked against the original code, sample by sample and push by push."),
+        "t_proxy": ("Storia Proxy", "50 placeholders built in", "A Velocity fork with a live tab list and MOTD."),
+        "t_vanilla": ("Vanilla-exact", "Faster, never different", "Every change is checked against the original code."),
+        "vanilla_checks": [("18M noise samples", "0 diffs"), ("500k entity pushes", "0 diffs"), ("Redstone", "unchanged")],
+        "stats_label": "Storia in numbers",
+        "stats": [("5×", "faster pregeneration"), ("−40%", "tick time on a crowded spawn"), ("0", "differences from vanilla"), ("50", "placeholders in Storia Proxy")],
+        "steps": [("Download", "storia-{v}.jar"), ("Accept the EULA", "echo eula=true > eula.txt"), ("Start", "java -Xmx8G -jar storia-{v}.jar nogui")],
         "bars": [("Folia default", "3m 21s", 100, False), ("Storia", "40s", 20, True)],
         "bars_note": "3,721 chunks on 6 cores. Lower is better.",
         "people": [("Zombies", 100, 40, True, "AI 1/8"), ("Villagers", 60, 40, True, "AI 1/8"), ("Alice", 0, 40, False, "view 10"), ("Bob", 0, 40, False, "view 10")],
         "people_note": "Spawn with 1,400 mobs: 55 ms → 33 ms per tick, TPS 20. Nobody limited.",
         "facts": [("0", "", "differences in 18M noise samples"), ("0", "", "in 500k entity pushes"), ("3", "×", "faster entity pushing"), ("0", "", "redstone changes")],
         "prog_k": "The family", "prog_t": "Four programs, one release",
-        "prog_p": "Run the server on its own, or add helpers when you need them. All four ship together in every release.",
+        "prog_p": "",
         "products": {
-            "storia": ("The server", "Folia's regionized multithreading plus RAM worlds, fast pregeneration and a per-player budget."),
-            "worker": ("Cluster server", "Runs part of a shared world. Add workers when your players outgrow one machine."),
-            "relay": ("Coordinator", "Keeps a cluster's world and decides which server runs which part. Also shares terrain work between workers."),
-            "proxy": ("Network proxy", "Velocity with placeholders, a live tab list and network messages."),
+            "storia": ("The server", "Folia plus RAM worlds, fast pregeneration and the tick guard."),
+            "worker": ("Cluster server", "Runs part of a shared world."),
+            "relay": ("Coordinator", "Stores the shared world and assigns its parts."),
+            "proxy": ("Network proxy", "Velocity with placeholders and a live tab list."),
         },
         "req": {"storia": "Java 25", "worker": "Java 25", "relay": "Java 21+", "proxy": "Java 21+"},
-        "close_t": "Start with Storia in a minute.", "close_p": "Replace your Folia jar, accept the EULA and you are running. Folia plugins work as they are.",
+        "close_t": "Start in a minute.", "close_p": "Swap your Folia jar. Folia plugins keep working.",
         # downloads
         "dl_k": "Downloads", "dl_t": 'Get Storia <span class="accent">{v}</span>', "dl_p": "Every release contains the server and its three companions, built by GitHub Actions from the public source.",
         "release": "Storia {v}", "released": "Released {d}", "notes": "Release notes",
@@ -195,17 +199,17 @@ T = {
         "no_release": "No release has been published yet.",
         "beta": "Beta", "beta_head": "Try the beta",
         "cl_nav": "Cluster", "cl_k": "Storia Cluster", "cl_t": "One world, many servers.",
-        "cl_p": "Folia splits a world across the cores of one machine. Storia splits it across machines. When your players outgrow one server, add another: they keep playing in the same world.",
+        "cl_p": "When players outgrow one machine, add another. Everyone stays in the same world.",
         "cl_try": "Download", "cl_guide": "Read the guide",
         "cl_points": [
-            ("Automatic placement", "Every part of the world where people play is given to a server. Players who meet end up on the same one; busy servers hand work to quiet ones."),
-            ("No loading screen", "Crossing to another server keeps the connection. Inventory, advancements and statistics come along."),
-            ("Contraptions stay whole", "Redstone and machines on the border between two parts are found and always run on one server."),
-            ("Stop a server, nobody is kicked", "/stop moves its players to the other servers first. If the coordinator blinks, writes wait on disk."),
+            ("Automatic placement", "Busy areas get their own server. Players who meet share one."),
+            ("No loading screen", "Inventory, advancements and stats move with the player."),
+            ("Contraptions stay whole", "Redstone on a border always runs on one server."),
+            ("Nobody is kicked", "/stop moves players to the other servers first."),
         ],
         "cl_fig": "A world split between three servers. Each colored area is run by one server; a player flying from one area into another moves to that server without a loading screen.",
         "cl_legend": ["Server alpha", "Server beta", "Server gamma", "Not in use"],
-        "cl_note": "Seamless moves need Minecraft 26.1 or 26.2 clients. Back up your world before you move it into a cluster.",
+        "cl_note": "Seamless moves need Minecraft 26.1 or 26.2 clients. Back up your world before moving it into a cluster.",
         "beta_note": "New features that are still being tested. Back up your server before trying it.",
         "pill_beta": "Beta {v}: tick guard keeps busy spawns smooth",
         "dl_count": "{n} downloads", "dl_total": "total downloads across all releases", "dl_total_short": "{n} downloads",
@@ -231,35 +235,39 @@ T = {
         "rn": "パッチノート", "rn_k": "変更点", "rn_p": "Storia の各リリースで追加された機能・改善・修正を、新しい順にまとめています。",
         "rn_versions": "バージョン", "rn_latest": "Latest", "rn_files": "GitHub でダウンロード", "rn_read": "パッチノート",
         "hero": '<span class="accent ph">カクつかない、</span><span class="ph">最高峰の</span><span class="ph">サーバー</span><span class="ph">ソフトウェア。</span>',
-        "hero_sub": "Storia は、1 つのワールドを複数のサーバーで分担して動かせる Minecraft サーバーです。サーバーをまたいでも読み込み画面は出ず、回路も止まりません。",
+        "hero_sub": "1 つのワールドを、何台ものサーバーで。サーバーをまたいでも読み込み画面は出ません。",
         "get": "{v} をダウンロード", "read": "ドキュメントを読む",
         "meta": [("layers", "Minecraft " + MC_VERSION), ("java", "Java 25"), ("code", "Open source")],
-        "why_k": "On a single server, too", "why_t": "1 台のサーバーでも、とことん軽く",
-        "why_p": "Cluster を使わなくても、どの Storia サーバーでも効きます。どれもバニラと同じ動きです。同じシードなら同じ地形、同じ物理演算、そして回路は止まりません。",
+        "why_k": "Single server", "why_t": "1 台のサーバーでも、軽く。",
+        "why_p": "",
         "more": "仕組みを見る",
-        "t_ram": ("RAM world", "ワールドはメモリの上に", "起動時にワールドを RAM にコピーし、変更はバックグラウンドでディスクへ。ディスクの速さが気にならなくなります。"),
-        "t_pregen": ("Pregeneration", "事前生成が約 5 倍速く", "/storia pregen は空いているコアをすべて使い、再起動しても続きから再開します。"),
-        "t_budget": ("Tick Guard", "混んだ初期地点でも、快適に", "トラップや群れで場所が重くなったら、減らすのは群れの判断だけ。近くに立っている人は一切制限しません。"),
-        "t_pbud": ("Player budget", "制限されるのは、飛ばしている人だけ", "場所が重い間、秒速 12 ブロックより速く飛んでいる人だけ描画距離を短くし、速度を落とせば戻します。立っている人・建築している人・歩いている人は制限しません。"),
+        "t_ram": ("RAM world", "ワールドはメモリの上に", "ディスクの速さが気にならなくなります。"),
+        "t_pregen": ("Pregeneration", "事前生成が 5 倍速く", "空いているコアをすべて使い、再起動しても続きから。"),
+        "t_budget": ("Tick Guard", "混んだ初期地点も快適に", "遅くするのはモブの AI だけ。プレイヤーは制限しません。"),
+        "t_pbud": ("Player budget", "待つのは速く飛ぶ人だけ", "場所が重い間、秒速 12 ブロックより速い人だけ描画距離を短くします。"),
         "pbud": [("Alice", "エリトラ · 秒速 38", "view 6", True), ("Bob", "建築中", "view 10", False), ("Carol", "歩き", "view 10", False)],
         "pbud_note": "予算を超えたリージョンでも、制限されるのは速く動く人だけ。",
-        "t_proxy": ("Storia Proxy", "50 個のプレースホルダー", "自動更新のタブリスト、MOTD、ネットワーク全体の参加メッセージを備えた Velocity のフォーク。"),
-        "t_vanilla": ("Vanilla-exact", "速く、でも違わない", "すべての変更を、元のコードと 1 件ずつ照合しています。"),
+        "t_proxy": ("Storia Proxy", "50 個のプレースホルダー", "自動更新のタブリストと MOTD を備えた Velocity のフォーク。"),
+        "t_vanilla": ("Vanilla-exact", "速く、でも違わない", "すべての変更を元のコードと照合しています。"),
+        "vanilla_checks": [("ノイズ 1,800 万件", "差異 0"), ("押し合い 50 万回", "差異 0"), ("レッドストーン", "変更なし")],
+        "stats_label": "数字で見る Storia",
+        "stats": [("5倍", "事前生成の速さ"), ("−40%", "混んだ初期地点の処理時間"), ("0", "バニラとの差異"), ("50", "Storia Proxy のプレースホルダー")],
+        "steps": [("ダウンロード", "storia-{v}.jar"), ("EULA に同意", "echo eula=true > eula.txt"), ("起動", "java -Xmx8G -jar storia-{v}.jar nogui")],
         "bars": [("Folia の初期設定", "3分21秒", 100, False), ("Storia", "40秒", 20, True)],
         "bars_note": "3,721 チャンク・6 コア。短いほど高速です。",
         "people": [("ゾンビ", 100, 40, True, "AI 1/8"), ("村人", 60, 40, True, "AI 1/8"), ("Alice", 0, 40, False, "view 10"), ("Bob", 0, 40, False, "view 10")],
         "people_note": "モブ 1,400 体の初期地点：1 ティック 55 ms → 33 ms、TPS 20。誰も制限されません。",
         "facts": [("0", "件", "ノイズ 1,800 万件での差異"), ("0", "件", "押し合い 50 万回での差異"), ("3", "倍", "押し合いの計算の速さ"), ("0", "件", "レッドストーンへの変更")],
         "prog_k": "The family", "prog_t": "4 つのソフトを、ひとつのリリースで",
-        "prog_p": "サーバー単体でも動き、必要になったら手伝い役を足せます。4 つとも毎回のリリースにそろって入っています。",
+        "prog_p": "",
         "products": {
-            "storia": ("サーバー本体", "Folia のリージョン並列処理に、RAM ワールド・高速な事前生成・プレイヤーごとの予算を加えたもの。"),
-            "worker": ("Cluster の 1 台", "共有するワールドの一部を動かします。1 台で足りなくなったら足します。"),
-            "relay": ("まとめ役", "Cluster のワールドを保管し、どのサーバーがどこを動かすかを決めます。ワーカーへの地形生成の仕事も配ります。"),
-            "proxy": ("ネットワーク用プロキシ", "プレースホルダー、自動更新のタブリスト、ネットワークのメッセージを備えた Velocity。"),
+            "storia": ("サーバー本体", "Folia に RAM ワールド・高速な事前生成・Tick Guard を加えたもの。"),
+            "worker": ("Cluster の 1 台", "共有するワールドの一部を動かします。"),
+            "relay": ("まとめ役", "共有するワールドを保管し、担当を割り当てます。"),
+            "proxy": ("ネットワーク用プロキシ", "プレースホルダーと自動更新のタブリストを備えた Velocity。"),
         },
         "req": {"storia": "Java 25", "worker": "Java 25", "relay": "Java 21 以上", "proxy": "Java 21 以上"},
-        "close_t": "1 分で Storia を始めよう。", "close_p": "Folia の jar と入れ替えて、EULA に同意すれば動きます。Folia 対応のプラグインはそのまま使えます。",
+        "close_t": "1 分で始めよう。", "close_p": "Folia の jar と入れ替えるだけ。Folia 対応のプラグインはそのまま使えます。",
         "dl_k": "Downloads", "dl_t": 'Storia <span class="accent">{v}</span> を入手', "dl_p": "各リリースには、サーバー本体と 3 つの関連ソフトが入っています。すべて公開されているソースから GitHub Actions でビルドしています。",
         "release": "Storia {v}", "released": "{d} 公開", "notes": "リリースノート",
         "for_mc": "Minecraft {mc} 向け",
@@ -267,13 +275,13 @@ T = {
         "no_release": "まだリリースがありません。",
         "beta": "Beta", "beta_head": "Beta 版を試す",
         "cl_nav": "Cluster", "cl_k": "Storia Cluster", "cl_t": "1 つのワールドを、何台ものサーバーで。",
-        "cl_p": "Folia は 1 台のマシンの中で、ワールドを CPU コアごとに分けました。Storia はそれをマシンごとに分けます。プレイヤーが 1 台に収まらなくなったら、サーバーを足すだけ。みんな同じワールドで遊び続けられます。",
+        "cl_p": "1 台に収まらなくなったら、サーバーを足すだけ。みんな同じワールドで遊び続けられます。",
         "cl_try": "ダウンロード", "cl_guide": "ガイドを読む",
         "cl_points": [
-            ("自動で振り分け", "人が遊んでいる場所ごとに、サーバーを自動で割り当てます。近づいたプレイヤーは同じサーバーにまとめ、忙しいサーバーの仕事は空いているサーバーへ移します。"),
-            ("読み込み画面なしで移動", "別のサーバーへ移っても接続はそのまま。インベントリ・進捗・統計も一緒に移ります。"),
-            ("回路は分けない", "サーバーの境目にあるレッドストーンや装置を見つけ、必ず 1 台で動かします。"),
-            ("止めてもキックされない", "/stop すると、先にプレイヤーをほかのサーバーへ移します。まとめ役が一瞬止まっても、書き込みはディスクで待ちます。"),
+            ("自動で振り分け", "人がいる場所ごとにサーバーを割り当て、出会った人は同じサーバーへ。"),
+            ("読み込み画面なし", "インベントリ・進捗・統計も一緒に移ります。"),
+            ("回路は分けない", "境目のレッドストーンは、必ず 1 台で動かします。"),
+            ("止めてもキックしない", "/stop すると、先にほかのサーバーへ移します。"),
         ],
         "cl_fig": "3 台のサーバーで分担しているワールド。色の付いた場所をそれぞれ 1 台が動かし、別の場所へ飛んでいったプレイヤーは、読み込み画面なしでそのサーバーへ移ります。",
         "cl_legend": ["Server alpha", "Server beta", "Server gamma", "Not in use"],
@@ -316,9 +324,9 @@ def header(lang, path, current):
       <a href="{url(lang)}#cluster">{t['cl_nav']}</a>
       <a href="{url(lang)}#features">{t['features']}</a>
       <a href="{url(lang, 'how-it-works/')}"{cur('how')}>{HOW[lang]['nav']}</a>
-      <a href="{url(lang, 'downloads/')}"{cur('downloads')}>{t['downloads']}</a>
-      <a href="{url(lang, 'releases/')}"{cur('releases')}>{t['rn']}</a>
       <a href="{url(lang, 'docs/')}"{cur('docs')}>{t['docs']}</a>
+      <a href="{url(lang, 'releases/')}"{cur('releases')}>{t['rn']}</a>
+      <a class="nav-dl" href="{url(lang, 'downloads/')}"{cur('downloads')}>{t['downloads']}</a>
     </nav>
     <div class="header-tools">
       <a class="icon-btn hide-sm" href="{GITHUB}" aria-label="GitHub">{ICON['github']}</a>
@@ -327,6 +335,7 @@ def header(lang, path, current):
         <ul id="lang-menu" hidden>{lang_items}</ul>
       </div>
       <button class="icon-btn" id="theme-toggle" type="button" title="{t['theme']}" aria-label="{t['theme']}" aria-pressed="false">{ICON['sun']}</button>
+      <a class="btn primary small head-dl" href="{url(lang, 'downloads/')}"{cur('downloads')}>{ICON['dl']}{t['downloads']}</a>
       <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="{t['menu']}" aria-controls="site-nav" aria-expanded="false">{ICON['menu']}</button>
     </div>
   </div>
@@ -340,7 +349,7 @@ def footer(lang):
   <h2 id="footer-title" class="sr-only">StoriaMC</h2>
   <div class="container">
     <div class="top">
-      <div class="about"><a class="brand" href="{url(lang)}" aria-label="StoriaMC">{logo("storia")}<span class="word" style="color:var(--ink)">StoriaMC</span></a><p>{e(t['tagline'])}</p></div>
+      <div class="about"><a class="brand" href="{url(lang)}" aria-label="StoriaMC">{logo("storia")}<span class="word">StoriaMC</span></a><p>{e(t['tagline'])}</p></div>
       <div><h2>{t['f_use']}</h2><ul>
         <li><a href="{url(lang, 'downloads/')}">{t['downloads']}</a></li>
         <li><a href="{url(lang, 'releases/')}">{t['rn']}</a></li>
@@ -362,7 +371,7 @@ def footer(lang):
         <li><a href="https://minecrafts.jp">SABALISU</a></li>
       </ul></div>
     </div>
-    <div class="bottom"><span>© {datetime.now().year} StoriaMC · {e(t['legal'])}</span><span>{e(t['thanks'])}</span><span>Developed by <a href="https://group.ashikanw.com/{lang}/">ASHIKA Group</a></span></div>
+    <div class="bottom"><span>© {datetime.now().year} StoriaMC</span><span>{e(t['legal'])}</span><span>{e(t['thanks'])}</span><span>Developed by <a href="https://group.ashikanw.com/{lang}/">ASHIKA Group</a></span></div>
   </div>
 </footer>"""
 
@@ -371,9 +380,8 @@ def page(lang, path, title, description, body, current):
     full_title = f"{title} | StoriaMC" if title else "StoriaMC: " + T[lang]["title_tag"]
     alternates = "".join(f'<link rel="alternate" hreflang="{HTML_LANG[l]}" href="{url(l, path)}">' for l in LANGS)
     alternates += f'<link rel="alternate" hreflang="x-default" href="{url("en-us", path)}">'
-    fonts = ("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500"
-             "&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500"
-             + ("&family=Noto+Sans+JP:wght@400;500;700;800&family=Noto+Serif+JP:wght@500;600" if lang == "ja-jp" else "") + "&display=swap")
+    fonts = ("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500"
+             + ("&family=Zen+Kaku+Gothic+New:wght@400;500;700" if lang == "ja-jp" else "") + "&display=swap")
     return f"""<!doctype html>
 <html lang="{HTML_LANG[lang]}" data-lang="{lang}">
 <head>
@@ -386,7 +394,8 @@ def page(lang, path, title, description, body, current):
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="StoriaMC">
 <meta property="og:image" content="/assets/storia.png">
-<meta name="theme-color" content="#c4552f">
+<meta name="theme-color" content="#f7f6f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1012" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/storia.png" type="image/png">
 {alternates}
@@ -413,86 +422,44 @@ def page(lang, path, title, description, body, current):
 # ---------------------------------------------------------------------------------------------
 # Home
 # ---------------------------------------------------------------------------------------------
-def terminal_lines(version):
-    d = '<span class="d">[INFO]</span> '
-    return [
-        ("cmd", '<span class="p">$</span> <span class="c">java</span> -jar storia-relay.jar'),
-        ("out", d + 'Cluster mode on: storing the shared world in cluster-world'),
-        ("out", d + '<span class="g">Node alpha joined the cluster</span>'),
-        ("out", d + '<span class="g">Node beta joined the cluster</span>'),
-        ("out", d + '<span class="g">Node gamma joined the cluster</span>'),
-        ("out", d + '<span class="a">Storia Proxy connected to the cluster</span>'),
-        ("out", d + 'Linked r.3.-1 and r.4.-1: redstone on the border stays on one node'),
-        ("out", d + '<span class="w">Moving player Alice from alpha to beta (areas met)</span>'),
-        ("cmd", '<span class="p">&gt;</span> status'),
-        ("out", '<span class="g">3 node(s), 214 owned cell(s), 1 proxy, 38 player move(s)</span>'),
-    ]
-
-
 def cluster_map(lang):
-    """A world split between three servers, as a grid of cells coloured by the server that runs them."""
+    """A world split between three servers: a grid of cells coloured by the server that runs them."""
     t = T[lang]
-    cols, rows, w, h, x0, y0 = 10, 6, 58, 54, 10, 10
+    cols, rows, w, h, x0, y0 = 14, 7, 54, 54, 8, 8
     owner = {}
-    for c in range(0, 3):
-        for r in range(0, 4):
+    for c in range(0, 4):
+        for r in range(1, 5):
             owner[(c, r)] = "a"
-    owner[(3, 1)] = owner[(3, 2)] = "a"
-    for c in range(5, 8):
+    owner[(4, 2)] = owner[(4, 3)] = owner[(1, 0)] = owner[(2, 5)] = "a"
+    for c in range(6, 10):
         for r in range(0, 3):
             owner[(c, r)] = "b"
-    for c in range(6, 10):
-        for r in range(3, 6):
+    owner[(10, 1)] = owner[(7, 3)] = "b"
+    for c in range(9, 13):
+        for r in range(4, 7):
             owner[(c, r)] = "g"
-    cells = "".join(f'<rect class="cell {owner.get((c, r), "n")}" x="{x0 + c * w}" y="{y0 + r * h}" width="{w}" height="{h}" rx="6"/>'
+    owner[(13, 5)] = owner[(8, 5)] = "g"
+    cells = "".join(f'<rect class="cell {owner.get((c, r), "n")}" x="{x0 + c * w}" y="{y0 + r * h}" width="{w - 4}" height="{h - 4}" rx="5"/>'
                     for c in range(cols) for r in range(rows))
-    cx = lambda c: x0 + c * w + w / 2
-    cy = lambda r: y0 + r * h + h / 2
-    players = [("a", 0.6, 0.7), ("a", 1.5, 2.3), ("a", 1.1, 1.4), ("b", 6.2, 0.6), ("b", 5.7, 1.5), ("g", 7.4, 4.2), ("g", 8.6, 4.9), ("g", 8.1, 3.6)]
+    cx = lambda c: x0 + c * w + (w - 4) / 2
+    cy = lambda r: y0 + r * h + (h - 4) / 2
+    players = [("a", 0.7, 1.6), ("a", 2.2, 3.4), ("a", 1.4, 2.5), ("a", 3.1, 1.3), ("b", 6.6, 0.7), ("b", 8.3, 1.6), ("b", 7.2, 2.4),
+               ("g", 10.4, 4.6), ("g", 11.6, 5.7), ("g", 9.7, 5.4), ("g", 12.2, 4.4)]
     dots = "".join(f'<circle class="p {k}" cx="{x0 + c * w}" cy="{y0 + r * h}" r="7"/>' for k, c, r in players)
     labels = "".join(f'<text class="lbl" x="{x}" y="{y}">{n}</text>' for n, x, y in
-                     (("alpha", cx(1), cy(3) + 6), ("beta", cx(6), cy(2) + 6), ("gamma", cx(8), cy(5) + 6)))
+                     (("alpha", cx(1.5), cy(4) + 5), ("beta", cx(8), cy(0) + 5), ("gamma", cx(11), cy(6) + 5)))
     # a player flying from alpha into beta's area
-    path = f'M{cx(3) + 6} {cy(2)} C {cx(4) - 4} {cy(2) + 10}, {cx(4) + 6} {cy(1) + 18}, {cx(5) - 6} {cy(1) + 4}'
+    path = f'M{cx(4) + 4} {cy(2)} C {cx(5)} {cy(2) - 6}, {cx(5) + 10} {cy(1) + 12}, {cx(6) - 4} {cy(1)}'
     move = (f'<path class="mv" d="{path}" marker-end="url(#cm-arr)"/>'
-            f'<circle class="p a mover" cx="{cx(3) + 2}" cy="{cy(2)}" r="7"/>'
-            f'<text class="tag" x="{cx(4) + 2}" y="{cy(2) + 34}">seamless move</text>')
-    # linked cells: a machine on the border between two of alpha's cells
-    link = (f'<g class="link"><rect x="{x0 + 3 * w - 12}" y="{cy(1) - 11}" width="24" height="22" rx="5"/>'
-            f'<path d="M{x0 + 3 * w - 6} {cy(1)}h12M{x0 + 3 * w - 3} {cy(1) - 5}v10M{x0 + 3 * w + 3} {cy(1) - 5}v10"/></g>'
-            f'<text class="tag" x="{x0 + 3 * w}" y="{cy(0) + 6}">linked</text>')
+            f'<circle class="p a mover" cx="{cx(4) + 2}" cy="{cy(2)}" r="7"/>')
     legend = "".join(f'<li><i class="sw {k}"></i>{e(n)}</li>' for k, n in zip(("a", "b", "g", "n"), t["cl_legend"]))
     return f"""<figure class="cmap">
-  <svg viewBox="0 0 600 344" role="img" aria-label="{e(t['cl_fig'])}">
+  <svg viewBox="0 0 768 386" role="img" aria-label="{e(t['cl_fig'])}">
     <defs><marker id="cm-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" class="ah"/></marker></defs>
-    {cells}{labels}{link}{dots}{move}
+    {cells}{labels}{dots}{move}
   </svg>
   <figcaption><ul class="legend">{legend}</ul></figcaption>
 </figure>"""
-
-
-def cluster_section(lang):
-    t = T[lang]
-    points = "".join(f'<div class="cl-point"><h3>{e(h)}</h3><p>{e(p)}</p></div>' for h, p in t["cl_points"])
-    return f"""<section class="section cluster" id="cluster" aria-labelledby="cl-title">
-  <div class="container">
-    <div class="cl-top">
-      <div class="cl-text">
-        <p class="kicker">{e(t['cl_k'])}</p>
-        <h2 id="cl-title">{e(t['cl_t'])}</h2>
-        <p class="cl-lede">{e(t['cl_p'])}</p>
-        <div class="actions">
-          <a class="btn primary" href="{url(lang, 'downloads/')}">{ICON['dl']}{e(t['cl_try'])}</a>
-          <a class="btn secondary" href="{url(lang, 'docs/cluster/')}">{e(t['cl_guide'])}</a>
-        </div>
-        <p class="cl-note">{e(t['cl_note'])}</p>
-        <p class="cl-scale"><a class="link" href="{url(lang, 'docs/scaling/')}">{e(t['cl_scale'])} {ICON['arrow']}</a></p>
-      </div>
-      {cluster_map(lang)}
-    </div>
-    <div class="cl-points">{points}</div>
-  </div>
-</section>"""
 
 
 def pill(lang, v):
@@ -500,46 +467,49 @@ def pill(lang, v):
     return f'<a class="pill" href="{url(lang, "releases/")}#{version_id(v)}"><b>{t["pill_tag"]}</b>{e(t["pill"].format(v=v))}{ICON["arrow"]}</a>'
 
 
-def tile(lang, key, icon, visual, slug, width=""):
+def card(lang, key, icon, visual, slug):
     t = T[lang]
     tag, title, text = t[key]
-    return f"""<article class="tile {width}">
+    return f"""<article class="card">
   <div class="tag">{ICON[icon]}{e(tag)}</div>
   <h3>{e(title)}</h3>
   <p>{e(text)}</p>
-  <a class="link" href="{url(lang, f'docs/{slug}/')}">{t['more']} {ICON['arrow']}</a>
   <div class="visual">{visual}</div>
+  <a class="link" href="{url(lang, f'docs/{slug}/')}">{t['more']} {ICON['arrow']}</a>
 </article>"""
 
 
 def home(lang):
     t = T[lang]
     v = LATEST["version"]
-    term = "".join(f'<span class="ln" data-k="{k}">{h}</span>' for k, h in terminal_lines(v))
-    meta = "".join(f"<span>{ICON[i]}{e(m)}</span>" for i, m in t["meta"])
+    meta = "".join(f"<li>{ICON[i]}{e(m)}</li>" for i, m in t["meta"])
     if RELEASES:
-        meta += f'<span>{ICON["dl"]}{e(t["dl_total_short"].format(n=f"{total_downloads():,}"))}</span>'
+        meta += f'<li>{ICON["dl"]}{e(t["dl_total_short"].format(n=f"{total_downloads():,}"))}</li>'
 
-    status = f"""<div class="screen"><pre><span class="a">Storia {e(v)}</span>
-<span class="k">RAM world:</span> <span class="g">enabled</span>
-<span class="k">RAM used:</span> 3187 MB
-<span class="k">Sync interval:</span> 300 s
-<span class="k">Last sync:</span> 2m 14s ago (184 file(s))</pre></div>"""
+    # small pictures inside the feature cards
+    ram = f"""<div class="screen"><pre><span class="a">Storia {e(v)}</span>
+<span class="k">RAM world</span>   <span class="g">enabled</span>
+<span class="k">RAM used</span>    3187 MB
+<span class="k">Last sync</span>   2m 14s ago</pre></div>"""
     bars = "".join(f"""<div class="bar-row{' win' if win else ''}"><div class="lbl"><span>{e(n)}</span><b>{e(val)}</b></div>
       <div class="track"><div class="fill" style="width:{w}%"></div></div></div>""" for n, val, w, win in t["bars"])
     pregen = f'<div class="screen"><div class="bars">{bars}</div><p class="bar-note">{e(t["bars_note"])}</p></div>'
     people = "".join(f"""<div class="person{' over' if over else ''}"><span>{e(n)}</span>
-      <div class="track"><i style="width:{min(use, 100)}%"></i><s style="left:{share}%"></s></div><em>{e(state)}</em></div>""" for n, use, share, over, state in t["people"])
-    budget = f'<div class="screen"><div class="people">{people}</div><p class="bar-note">{e(t["people_note"])}</p></div>'
+      <div class="track"><i style="width:{min(use, 100)}%"></i></div><em>{e(state)}</em></div>""" for n, use, share, over, state in t["people"])
+    guard = f'<div class="screen"><div class="people">{people}</div><p class="bar-note">{e(t["people_note"])}</p></div>'
     pbud_rows = "".join(f"""<div class="pb-row{' over' if over else ''}"><b>{e(n)}</b><span>{e(what)}</span><em>{e(view)}</em></div>""" for n, what, view, over in t["pbud"])
-    pbud = f'<div class="screen"><div class="pb">{pbud_rows}</div><p class="bar-note">{e(t["pbud_note"])}</p></div>'
-    proxy = """<div class="screen" style="padding:14px"><div class="mc"><b style="color:#fff">My Network</b><br><span style="color:#aaa">42/200 online · 21:37</span>
-<div class="rows"><span>Alice <i>12ms</i></span><span>Bob <i>34ms</i></span><span>Carol <i style="color:#f5c16c">96ms</i></span><span>Dave <i>18ms</i></span></div>
-<span style="color:#aaa">survival (28) · ping <span style="color:#9bd49b">12ms</span></span></div></div>"""
-    facts = "".join(f"<div><b>{val}<small>{u}</small></b><span>{e(l)}</span></div>" for val, u, l in t["facts"])
-    vanilla = f'<div class="facts">{facts}</div>'
-    programs = "".join(f"""<div class="program">{logo(k)}<h3>{e(n)}</h3><span class="req">{e(t['products'][k][0])} · {e(t['req'][k])}</span>
-      <p>{e(t['products'][k][1])}</p><a class="link" href="{url(lang, 'downloads/')}#{k}">{t['dl_btn']} {ICON['arrow']}</a></div>""" for k, n, _, _ in PRODUCTS)
+    pbud = f'<div class="screen"><div class="pb">{pbud_rows}</div></div>'
+    proxy = """<div class="screen mc"><b>My Network</b><span class="mc-sub">42/200 online</span>
+<div class="rows"><span>Alice <i>12ms</i></span><span>Bob <i>34ms</i></span><span>Carol <i class="slow">96ms</i></span><span>Dave <i>18ms</i></span></div></div>"""
+    checks = "".join(f'<li><span>{e(a)}</span><b>{e(b)}</b></li>' for a, b in t["vanilla_checks"])
+    vanilla = f'<div class="screen"><ul class="checks">{checks}</ul></div>'
+
+    stats = "".join(f'<li><b>{e(n)}</b><span>{e(l)}</span></li>' for n, l in t["stats"])
+    points = "".join(f'<li><h3>{e(h)}</h3><p>{e(p)}</p></li>' for h, p in t["cl_points"])
+    programs = "".join(f"""<article class="program">{logo(k)}<h3>{e(n)}</h3><p class="req">{e(t['products'][k][0])} · {e(t['req'][k])}</p>
+      <p>{e(t['products'][k][1])}</p></article>""" for k, n, _, _ in PRODUCTS)
+    steps = "".join(f'<li><h3>{e(h)}</h3><code>{e(c.format(v=v))}</code></li>' for h, c in t["steps"])
+    why_p = f"<p>{e(t['why_p'])}</p>" if t["why_p"] else ""
     body = f"""
 <section class="hero">
   <div class="container">
@@ -550,48 +520,57 @@ def home(lang):
       <a class="btn primary" href="{url(lang, 'downloads/')}">{ICON['dl']}{e(t['get'].format(v=v))}</a>
       <a class="btn secondary" href="{url(lang, 'docs/')}">{t['read']}</a>
     </div>
-    <div class="meta">{meta}</div>
-    <div class="stage"><div class="terminal" aria-hidden="true"><div class="bar"><i></i><i></i><i></i><b>storia-relay</b></div><pre id="term">{term}</pre></div></div>
+    <ul class="meta">{meta}</ul>
+    <div class="hero-map">{cluster_map(lang)}</div>
   </div>
 </section>
 
-{cluster_section(lang)}
+<section class="stats-band" aria-label="{e(t['stats_label'])}">
+  <div class="container"><ul class="stats">{stats}</ul></div>
+</section>
 
-<section class="section" id="features">
+<section class="section" id="cluster" aria-labelledby="cl-title">
   <div class="container">
-    <div class="head"><p class="kicker">{e(t['why_k'])}</p><h2>{e(t['why_t'])}</h2><p>{e(t['why_p'])}</p></div>
-    <div class="bento">
-      {tile(lang, 't_ram', 'ram', status, 'ram-world', 'w7')}
-      {tile(lang, 't_pregen', 'bolt', pregen, 'pregeneration', 'w5')}
-      {tile(lang, 't_budget', 'users', budget, 'tick-guard', 'w5')}
-      {tile(lang, 't_pbud', 'users', pbud, 'player-budget', 'w7')}
-      {tile(lang, 't_proxy', 'proxy', proxy, 'placeholders')}
-      {tile(lang, 't_vanilla', 'check', vanilla, 'performance')}
+    <div class="head"><p class="kicker">{e(t['cl_k'])}</p><h2 id="cl-title">{e(t['cl_t'])}</h2><p>{e(t['cl_p'])}</p></div>
+    <ol class="points">{points}</ol>
+    <div class="actions center">
+      <a class="btn secondary" href="{url(lang, 'docs/cluster/')}">{e(t['cl_guide'])}</a>
+      <a class="btn secondary" href="{url(lang, 'docs/scaling/')}">{e(t['dl_which_link'])}</a>
     </div>
   </div>
 </section>
 
-<section class="section alt">
+<section class="section alt" id="features" aria-labelledby="why-title">
   <div class="container">
-    <div class="head"><p class="kicker">{e(t['prog_k'])}</p><h2>{e(t['prog_t'])}</h2><p>{e(t['prog_p'])}</p></div>
+    <div class="head"><p class="kicker">{e(t['why_k'])}</p><h2 id="why-title">{e(t['why_t'])}</h2>{why_p}</div>
+    <div class="cards">
+      {card(lang, 't_ram', 'ram', ram, 'ram-world')}
+      {card(lang, 't_pregen', 'bolt', pregen, 'pregeneration')}
+      {card(lang, 't_budget', 'users', guard, 'tick-guard')}
+      {card(lang, 't_pbud', 'users', pbud, 'player-budget')}
+      {card(lang, 't_proxy', 'proxy', proxy, 'placeholders')}
+      {card(lang, 't_vanilla', 'check', vanilla, 'performance')}
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="prog-title">
+  <div class="container">
+    <div class="head"><p class="kicker">{e(t['prog_k'])}</p><h2 id="prog-title">{e(t['prog_t'])}</h2></div>
     <div class="programs">{programs}</div>
-    <p style="text-align:center;margin:28px 0 0"><a class="link" href="{url(lang, 'how-it-works/')}">{e(HOW[lang]['title'])} {ICON['arrow']}</a></p>
+    <div class="actions center"><a class="btn secondary" href="{url(lang, 'how-it-works/')}">{e(HOW[lang]['title'])}</a></div>
   </div>
 </section>
 
-<section class="section">
+<section class="section start" aria-labelledby="start-title">
   <div class="container">
-    <div class="closing">
-      <div><h2>{e(t['close_t'])}</h2><p>{e(t['close_p'])}</p>
-        <div class="actions"><a class="btn primary" href="{url(lang, 'downloads/')}">{ICON['dl']}{e(t['get'].format(v=v))}</a>
-        <a class="btn secondary" href="{url(lang, 'docs/getting-started/')}">{e(doc_title('getting-started', lang))}</a></div></div>
-      <pre><span style="color:#9c948b"># 1</span>
-java -Xmx8G -jar storia-{e(v)}.jar nogui
-<span style="color:#9c948b"># 2</span>
-echo "eula=true" &gt; eula.txt
-<span style="color:#9c948b"># 3</span>
-java -Xmx8G -jar storia-{e(v)}.jar nogui</pre>
+    <div class="head"><h2 id="start-title">{e(t['close_t'])}</h2><p>{e(t['close_p'])}</p></div>
+    <ol class="steps">{steps}</ol>
+    <div class="actions center">
+      <a class="btn primary" href="{url(lang, 'downloads/')}">{ICON['dl']}{e(t['get'].format(v=v))}</a>
+      <a class="btn secondary" href="{url(lang, 'docs/getting-started/')}">{e(doc_title('getting-started', lang))}</a>
     </div>
+    <p class="fine">{e(t['cl_note'])}</p>
   </div>
 </section>"""
     return page(lang, "", "", t["desc"], body, "home")
@@ -671,7 +650,8 @@ def how_it_works(lang):
     def table(head, rows, cls=""):
         th = "".join(f'<th scope="col">{e(x)}</th>' for x in head)
         trs = "".join("<tr>" + f'<th scope="row">{e(r[0])}</th>' + "".join(f"<td>{e(c)}</td>" for c in r[1:]) + "</tr>" for r in rows)
-        return f'<div class="table-wrap"><table class="plain {cls}"><thead><tr>{th}</tr></thead><tbody>{trs}</tbody></table></div>'
+        # tabindex: on phones the table scrolls sideways, and keyboard users must be able to reach it (WCAG 2.1.1)
+        return f'<div class="table-wrap" tabindex="0" role="region" aria-label="{e(head[0])}"><table class="plain {cls}"><thead><tr>{th}</tr></thead><tbody>{trs}</tbody></table></div>'
 
     def chips(items):
         out = []
