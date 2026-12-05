@@ -369,6 +369,7 @@ def footer(lang):
         <li><a href="https://group.ashikanw.com/{lang}/">{t['group_about']}</a></li>
         <li><a href="https://www.ashikanw.com">ASHIKA Network</a></li>
         <li><a href="https://minecrafts.jp">SABALISU</a></li>
+        <li><a href="{'https://www.ashikanw.com/external-transmission' if lang.startswith('ja') else 'https://www.ashikanw.com/en/external-transmission'}">{'利用者情報の外部送信' if lang.startswith('ja') else 'External transmission'}</a></li>
       </ul></div>
     </div>
     <div class="bottom"><span>© {datetime.now().year} StoriaMC</span><span>{e(t['legal'])}</span><span>{e(t['thanks'])}</span><span>Developed by <a href="https://group.ashikanw.com/{lang}/">ASHIKA Group</a></span></div>
